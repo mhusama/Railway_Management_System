@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Arrival Time</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='show.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Edit Arrival Time</h2>
+
+        <form method="POST">
+            <div>
+                <label>Train ID: </label>
+                <span>{{ train_id }}</span>
+            </div>
+            <div>
+                <label>Station No: </label>
+                <span>{{ station_no }}</span>
+            </div>
+            <div>
+                <label>Old Arrival Time: </label>
+                <span>{{ arrival_time }}</span>
+            </div>
+            <div style="margin-top: 15px;">
+                <label for="new_time">New Arrival Time:</label>
+                <input type="time" name="new_time" required>
+            </div>
+            <div style="margin-top: 20px;">
+                <button type="submit" class="btn btn-success">Update</button>
+                <a href="{{ url_for('edit_reaches') }}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

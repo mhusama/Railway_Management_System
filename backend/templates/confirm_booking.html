@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Confirmed</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f1f1;
+            padding: 40px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2b7a78;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li {
+            padding: 6px 0;
+        }
+        .summary {
+            margin-top: 20px;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #17252a;
+        }
+        .thanks {
+            margin-top: 30px;
+            text-align: center;
+            color: #3aafa9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Booking Confirmed!</h2>
+
+        <div class="summary">
+            <p><span class="highlight">Train ID:</span> {{ train_id }}</p>
+            <p><span class="highlight">Travel Date:</span> {{ travel_date }}</p>
+            <p><span class="highlight">Route:</span> {{ source }} → {{ destination }}</p>
+
+            <p><span class="highlight">Selected Seats:</span></p>
+            <ul>
+                {% for seat, aisle in seats %}
+                    <li>Seat {{ seat }} (Aisle {{ aisle }})</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="thanks">
+            <p>Please proceed to payment</p>
+            <form action="{{ url_for('payment') }}" method="get">
+                <button type="submit" style="
+                    background-color: #3aafa9;
+                    color: white;
+                    border: none;
+                    padding: 10px 20px;
+                    font-size: 16px;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    margin-top: 20px;
+                ">Go to Payment</button>
+            </form>
+            <p>Thank you for booking with us!</p>
+            <p>We wish you a safe and pleasant journey.</p>
+        </div>
+
+    </div>
+</body>
+</html>

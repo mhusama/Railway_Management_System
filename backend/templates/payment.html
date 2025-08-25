@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef5f5;
+            padding: 40px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2b7a78;
+        }
+        .highlight {
+            font-weight: bold;
+            color: #17252a;
+        }
+        .amount {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 20px;
+        }
+        .buttons {
+            margin-top: 30px;
+            text-align: center;
+        }
+        .buttons button {
+            margin: 10px;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+        .bkash {
+            background-color: #d32f2f;
+            color: white;
+        }
+        .mobile {
+            background-color: #388e3c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="ticket-list">
+            <h3>Your Unpaid Tickets:</h3>
+            <ul>
+                {% for ticket in unpaid_tickets %}
+                    <li>
+                        Train {{ ticket.train_id }} – Seat {{ ticket.seat_no }} (Aisle {{ ticket.aisle_no }}) on {{ ticket.date }}
+                    </li>
+
+                {% endfor %}
+            </ul>
+        </div>
+
+        <h2>Complete Your Payment</h2>
+        <div class="amount">
+            <p>Total Due: <span class="highlight">{{ total_due }}</span> BDT</p>
+        </div>
+
+        <div class="buttons">
+            <form action="{{ url_for('pay_bkash') }}" method="post">
+                <button class="bkash" type="submit">Pay with bKash</button>
+            </form>
+
+            <form action="{{ url_for('pay_mobile_banking') }}" method="post">
+                <button class="mobile" type="submit">Pay with Mobile Banking</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

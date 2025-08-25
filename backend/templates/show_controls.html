@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Train Controls</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='show.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Train Control Assignments</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Emp ID</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Train ID</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in controls %}
+        <tr>
+          <td>{{ c.emp_id }}</td>
+          <td>{{ c.f_name }}</td>
+          <td>{{ c.l_name }}</td>
+          <td>{{ c.train_id }}</td>
+          <td>{{ c.role }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

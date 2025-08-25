@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Station Staff</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='show.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Station Staff Assignments</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Station No</th>
+          <th>Station Name</th>
+          <th>City</th>
+          <th>Emp ID</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for w in assignments %}
+        <tr>
+          <td>{{ w.station_no }}</td>
+          <td>{{ w.name }}</td>
+          <td>{{ w.city }}</td>
+          <td>{{ w.emp_id }}</td>
+          <td>{{ w.f_name }}</td>
+          <td>{{ w.l_name }}</td>
+          <td>{{ w.role }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!-- show_seats.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Show Seats</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='show.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Seats for Class</h2>
+
+        <div class="button-group">
+            <a href="{{ url_for('show_classes') }}" class="btn">Show Classes</a>
+        </div>
+
+        <form method="POST">
+            <label for="class_id">Enter Class ID:</label>
+            <input type="number" name="class_id" id="class_id" required value="{{ class_id or '' }}">
+            <button type="submit">Show Seats</button>
+        </form>
+
+        {% if seats %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Seat No</th>
+                    <th>Aisle No</th>
+                    <th>Class ID</th>
+                    <th>Date</th>
+                    <th>Available</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in seats %}
+                <tr>
+                    <td>{{ s.seat_no }}</td>
+                    <td>{{ s.aisle_no }}</td>
+                    <td>{{ s.class_id }}</td>
+                    <td>{{ s.date }}</td>
+                    <td>{{ 'Yes' if s.is_available else 'No' }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</body>
+</html>

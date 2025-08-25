@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Reaches</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='show.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Reaches Table (Joined with Station)</h2>
+
+        {% if rows %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Train ID</th>
+                    <th>Station No</th>
+                    <th>Arrival Time</th>
+                    <th>Station Name</th>
+                    <th>City</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.train_id }}</td>
+                    <td>{{ row.station_no }}</td>
+                    <td>{{ row.arrival_time }}</td>
+                    <td>{{ row.name }}</td>
+                    <td>{{ row.city }}</td>
+                    <td>
+                        <a href="{{ url_for('edit_arrival', train_id=row.train_id, station_no=row.station_no, arrival_time=row.arrival_time) }}" class="btn btn-sm btn-warning">Edit</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No data found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

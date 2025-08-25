@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket PDF</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 10px;
+            font-size: 32px;
+        }
+        h2 {
+            font-size: 44px;
+            text-align: center;
+            color: #2b7a78;
+        }
+        .section {
+            margin-bottom: 10px;
+        }
+        .label {
+            font-weight: bold;
+            font-size: 17px;
+        }
+        .section p {
+            font-size: 16px;
+        }
+    </style>
+
+</head>
+<body>
+    <h2>Train Ticket</h2>
+
+    <div class="section">
+        <p><span class="label">Passenger Name:</span> {{ ticket.f_name }}</p>
+        <p><span class="label">Train ID:</span> {{ ticket.train_id }}</p>
+        <p><span class="label">Class ID:</span> {{ ticket.class_id }}</p>
+        <p><span class="label">Seat No:</span> {{ ticket.seat_no }}</p>
+        <p><span class="label">Aisle No:</span> {{ ticket.aisle_no }}</p>
+        <p><span class="label">Travel Date:</span> {{ ticket.date }}</p>
+        <p><span class="label">Ticket Price:</span> {{ ticket.ticket_price }} BDT</p>
+        <p><span class="label">Ticket ID:</span> {{ ticket.ticket_id }}</p>
+    </div>
+
+    <div class="section">
+        <p style="text-align: center; color: #3aafa9;">
+            Thank you for choosing our service. Have a pleasant journey!
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Train Ticket Booking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f5f5f5;
+    }
+    .form-container {
+      max-width: 650px;
+      margin: 50px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2 class="text-center mb-4">Train Ticket Booking</h2>
+    <form id="ticketForm">
+
+      <!-- User Info -->
+      <div class="mb-3">
+        <label for="firstName" class="form-label">First Name</label>
+        <input type="text" id="firstName" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="lastName" class="form-label">Last Name</label>
+        <input type="text" id="lastName" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="city" class="form-label">City</label>
+        <input type="text" id="city" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="age" class="form-label">Age</label>
+        <input type="number" id="age" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label">Mobile Number</label>
+        <input type="tel" id="phone" class="form-control" required>
+      </div>
+
+      <!-- Station -->
+      <div class="mb-3">
+        <label for="station" class="form-label">Select Station</label>
+        <select id="station" class="form-select" required>
+          <option value="">-- Select Station --</option>
+          <option value="Dhaka">Dhaka</option>
+          <option value="Comilla">Comilla</option>
+          <option value="Chittagong">Chittagong</option>
+          <option value="Mymensingh">Mymensingh</option>
+          <option value="Sylhet">Sylhet</option>
+          <option value="Tongi">Tongi</option>
+          <option value="Savar">Savar</option>
+          <option value="Rajshahi">Rajshahi</option>
+        </select>
+      </div>
+
+      <!-- Train ID -->
+      <div class="mb-3">
+        <label for="trainId" class="form-label">Train ID</label>
+        <select id="trainId" class="form-select" required disabled>
+          <option value="">-- Train ID --</option>
+          <option value="T101">T101 - Express Alpha</option>
+          <option value="T102">T102 - Intercity Beta</option>
+          <option value="T103">T103 - Regional Gamma</option>
+        </select>
+      </div>
+
+      <!-- Class Type -->
+      <div class="mb-3">
+        <label for="classType" class="form-label">Class Type</label>
+        <select id="classType" class="form-select" required>
+          <option value="">-- Select Class --</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Book Ticket</button>
+    </form>
+  </div>
+
+  <script>
+    const stationTrainMap = {
+      Comilla: 'T101',
+      Chittagong: 'T101',
+      Mymensingh: 'T102',
+      Sylhet: 'T102',
+      Tongi: 'T103',
+      Savar: 'T103',
+      Joydebpur: 'T103'
+    };
+
+    const trainClasses = {
+      T101: ["AC", "Non-AC", "Sleeper"],
+      T102: ["AC", "Economy", "Sleeper"],
+      T103: ["Non-AC", "AC", "Sleeper"]
+    };
+
+    const stationSelect = document.getElementById('station');
+    const trainIdSelect = document.getElementById('trainId');
+    const classTypeSelect = document.getElementById('classType');
+
+    function updateClassOptions(trainId) {
+      classTypeSelect.innerHTML = '<option value="">-- Select Class --</option>';
+      if (trainClasses[trainId]) {
+        trainClasses[trainId].forEach(cls => {
+          const option = document.createElement('option');
+          option.value = cls;
+          option.textContent = cls;
+          classTypeSelect.appendChild(option);
+        });
+      }
+    }
+
+    stationSelect.addEventListener('change', () => {
+      const selectedStation = stationSelect.value;
+
+      if (selectedStation === 'Dhaka') {
+        trainIdSelect.disabled = false;
+        trainIdSelect.value = "";
+        classTypeSelect.innerHTML = '<option value="">-- Select Class --</option>';
+      } else {
+        const trainId = stationTrainMap[selectedStation] || "";
+        trainIdSelect.value = trainId;
+        trainIdSelect.disabled = true;
+        updateClassOptions(trainId);
+      }
+    });
+
+    trainIdSelect.addEventListener('change', () => {
+      const selectedTrain = trainIdSelect.value;
+      updateClassOptions(selectedTrain);
+    });
+
+    document.getElementById('ticketForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const firstName = document.getElementById('firstName').value;
+      const lastName = document.getElementById('lastName').value;
+      const city = document.getElementById('city').value;
+      const age = document.getElementById('age').value;
+      const phone = document.getElementById('phone').value;
+      const station = stationSelect.value;
+      const trainId = trainIdSelect.value;
+      const classType = classTypeSelect.value;
+
+      alert(`Booking Confirmed!\n\nName: ${firstName} ${lastName}\nCity: ${city}\nAge: ${age}\nPhone: ${phone}\nStation: ${station}\nTrain ID: ${trainId}\nClass: ${classType}`);
+    });
+  </script>
+</body>
+</html>

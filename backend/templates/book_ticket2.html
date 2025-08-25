@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Class</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-color: #f9f9f9;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        form {
+            display: inline;
+        }
+
+        button {
+            padding: 8px 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .info {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+    <div class="info">
+        <h1>🚆 Train ID: {{ train_id }}</h1>
+        <p><strong>From:</strong> {{ source }} at {{ start_time }} | 
+           <strong>To:</strong> {{ destination }} at {{ end_time }}</p>
+    </div>
+
+    <h2 style="text-align:center;">Choose Your Class</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Class Name</th>
+                <th>Fare</th>
+                <th>Book</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cls in classes %}
+            <tr>
+                <td>{{ cls.class_type }}</td>
+                <td>{{ cls.fare }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('book_ticket3') }}">
+                        <input type="hidden" name="train_id" value="{{ train_id }}">
+                        <input type="hidden" name="class_id" value="{{ cls.class_id }}">
+                        <input type="hidden" name="source" value="{{ source }}">
+                        <input type="hidden" name="destination" value="{{ destination }}">
+                        <input type="hidden" name="start_time" value="{{ start_time }}">
+                        <input type="hidden" name="end_time" value="{{ end_time }}">
+
+                        <label for="travel_date">Date:</label>
+                        <input type="date" name="travel_date" required>
+
+                        <label for="num_seats">Seats:</label>
+                        <input type="number" name="num_seats" min="1" required>
+
+                        <button type="submit">Check & Proceed</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

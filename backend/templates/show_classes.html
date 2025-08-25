@@ -1,0 +1,50 @@
+<!-- show_classes.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Show Classes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='show.css') }}">
+    <!-- Add Bootstrap CSS link -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h2>All Classes</h2>
+
+        <div class="d-flex justify-content-center mb-3">
+            <a href="{{ url_for('show_seats') }}" class="btn btn-primary">Show Seats</a>
+        </div>
+
+        <table class="table table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Class ID</th>
+                    <th>Train ID</th>
+                    <th>Class Type</th>
+                    <th>Fare (BDT)</th>
+                    <th>No. of Aisles</th>
+                    <th>Seats per Aisle</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in classes %}
+                <tr>
+                    <td>{{ row.class_id }}</td>
+                    <td>{{ row.train_id }}</td>
+                    <td>{{ row.class_type }}</td>
+                    <td>{{ row.fare }}</td>
+                    <td>{{ row.no_of_aisle }}</td>
+                    <td>{{ row.seat_per_aisle }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Add Bootstrap JS and dependencies (jQuery and Popper.js) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

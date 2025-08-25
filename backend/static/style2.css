@@ -1,0 +1,46 @@
+.hero-carousel .carousel-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.726);
+  z-index: 1;
+}
+/* style.css */
+
+/* Carousel slide backgrounds */
+.slide-1 {
+  background-image: url('train1.jpg');
+}
+.slide-2 {
+  background-image: url('train2.jpg');
+}
+.slide-3 {
+  background-image: url('train3.jpg');
+}
+
+.carousel-item {
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* Overlay effect */
+.overlay {
+  background: rgba(0, 0, 0, 0.5); /* CSS overlay */
+  height: 100%;
+  width: 100%;
+}
+
+/* Custom navbar link colors */
+.navbar-dark .navbar-nav .nav-link {
+  color: #a247ec; /* Change to any desired color */
+}
+
+/* Optional: change color on hover */
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: #ffffff; /* Bright white on hover */
+}

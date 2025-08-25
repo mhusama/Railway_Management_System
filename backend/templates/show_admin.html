@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Employees</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='show.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Admin Employees</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Admin ID</th>
+          <th>Emp ID</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Mobile No</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in admins %}
+        <tr>
+          <td>{{ a.admin_id }}</td>
+          <td>{{ a.emp_id }}</td>
+          <td>{{ a.f_name }}</td>
+          <td>{{ a.l_name }}</td>
+          <td>{{ a.mobile_no }}</td>
+          <td>{{ a.role }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
